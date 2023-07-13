@@ -1,0 +1,42 @@
+function createElement(div) {
+    var span = document.createElement('span');
+    span.id = 'stretch-image';
+    span.className = 'Lh HN02Se';
+    span.role = 'link';
+    span.tabIndex = 0;
+    span.style = 'user-select: none;';
+    span.innerText = '100%';
+    span.addEventListener('click', function() {
+        img = document.querySelector('div .gmail_default img');
+        img.removeAttribute('height');
+        img.removeAttribute('width');
+        img.style.width = '100%';
+    });
+    
+    var sep = document.createElement('span');
+    sep.className = 'a5u';
+    sep.style = 'user-select: none;';
+    sep.innerText = '|';
+    
+    div.appendChild(sep);
+    div.appendChild(span);
+}
+
+const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+        if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+            mutation.addedNodes.forEach(function(addedNode) {
+                if (addedNode.nodeType === Node.ELEMENT_NODE) {
+                    if (addedNode.id == 'tr_sizes-div') {
+                        createElement(addedNode);
+                    }
+                }
+            });
+        }
+    });
+});
+  
+observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+});

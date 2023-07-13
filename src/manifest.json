@@ -1,0 +1,16 @@
+{
+    "name": "Gmail Image Stretcher",
+    "version": "1.0.0",
+    "description": "This extension helps to stretch images on new e-mails from Gmail to 100% of width",
+    "manifest_version": 3,
+    "author": "Armindo Gomes",
+    "permissions": ["activeTab"],
+    "icons" : {
+      "32": "icon32.png",
+      "16": "icon16.png"
+    },
+    "content_scripts": [{
+        "js": ["content.js"],
+        "matches": ["https://mail.google.com/*"]
+      }]
+}
