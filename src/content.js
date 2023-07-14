@@ -1,3 +1,5 @@
+let src;
+
 function createElement(div) {
     var span = document.createElement('span');
     span.id = 'stretch-image';
@@ -7,7 +9,7 @@ function createElement(div) {
     span.style = 'user-select: none;';
     span.innerText = '100%';
     span.addEventListener('click', function() {
-        img = document.querySelector('div .gmail_default img');
+        img = document.querySelector(`div img[src='${src}']`);
         img.removeAttribute('height');
         img.removeAttribute('width');
         img.style.width = '100%';
@@ -21,6 +23,12 @@ function createElement(div) {
     div.appendChild(sep);
     div.appendChild(span);
 }
+
+document.addEventListener('click', function(e) {
+    if (e.target.tagName === 'IMG') {
+        src = e.target.src;
+    }
+});
 
 const observer = new MutationObserver(function(mutations) {
     mutations.forEach(function(mutation) {
