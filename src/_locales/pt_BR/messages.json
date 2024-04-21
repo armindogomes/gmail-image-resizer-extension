@@ -4,5 +4,8 @@
     },
     "description": {
         "message": "Esta extensão ajuda a ajustar as imagens nos e-mails criados no Gmail para ocupar toda a largura da página"
-    }
+    },
+    "fitmessage": {
+        "message": "Ajuste completo"
+    }      
 }

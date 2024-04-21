@@ -7,7 +7,7 @@ function createElement(div) {
     span.role = 'link';
     span.tabIndex = 0;
     span.style = 'user-select: none;';
-    span.innerText = '100%';
+    span.innerText = chrome.i18n.getMessage('fitmessage');
     span.addEventListener('click', function() {
         img = document.querySelector(`div img[src='${src}']`);
         img.removeAttribute('height');
