@@ -1,0 +1,8 @@
+{
+    "name": {
+        "message": "Ajuste de Imagens do Gmail"
+    },
+    "description": {
+        "message": "Esta extensão ajuda a ajustar as imagens nos e-mails criados no Gmail para ocupar toda a largura da página"
+    }
+}
