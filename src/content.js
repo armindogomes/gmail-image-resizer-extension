@@ -13,6 +13,8 @@ function createElement(div) {
         img.removeAttribute('height');
         img.removeAttribute('width');
         img.style.width = '100%';
+
+        document.querySelector(".Lf.a5s").style.visibility = 'hidden'
     });
     
     var sep = document.createElement('span');
