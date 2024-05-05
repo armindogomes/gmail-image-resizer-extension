@@ -3,7 +3,7 @@
         "message": "Full Width Image for Gmail"
     },
     "description": {
-        "message": "This extension allows you to automatically adjust images in new Gmail emails to span the full width of the message body. With just one click, you can ensure that all images in your emails are stretched to 100% width, enhancing visual appeal and ensuring a professional layout in every email."
+        "message": "Automatically stretch images in Gmail to full width with one click for a better layout"
     },
     "fitmessage": {
         "message": "Full fit"

@@ -3,7 +3,7 @@
         "message": "Ajuste de imagens para o Gmail"
     },
     "description": {
-        "message": "Esta extensão permite que você ajuste automaticamente imagens em novos e-mails do Gmail para ocupar toda a largura do corpo da mensagem. Com apenas um clique, você pode garantir que todas as imagens em seus e-mails sejam estendidas para ocupar 100% da largura, melhorando o apelo visual e garantindo um layout profissional em cada e-mail."
+        "message": "Ajuste automático de imagens para largura total no Gmail com um clique para melhor layout"
     },
     "fitmessage": {
         "message": "Ajuste completo"
