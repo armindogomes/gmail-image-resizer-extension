@@ -1,6 +1,11 @@
 let src;
 
 function createElement(div) {
+    var sep = document.createElement('span');
+    sep.className = 'a5u';
+    sep.style = 'user-select: none;';
+    sep.innerText = '|';
+    
     var span = document.createElement('span');
     span.id = 'stretch-image';
     span.className = 'Lh HN02Se';
@@ -13,14 +18,8 @@ function createElement(div) {
         img.removeAttribute('height');
         img.removeAttribute('width');
         img.style.width = '100%';
-
         document.querySelector(".Lf.a5s").style.visibility = 'hidden'
     });
-    
-    var sep = document.createElement('span');
-    sep.className = 'a5u';
-    sep.style = 'user-select: none;';
-    sep.innerText = '|';
     
     div.appendChild(sep);
     div.appendChild(span);
