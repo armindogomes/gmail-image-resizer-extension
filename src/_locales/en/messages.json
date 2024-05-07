@@ -10,5 +10,17 @@
     },
     "popupModalTitle": {
         "message": "Choose image width"
+    },
+    "popupModalDescription": {
+        "message": "Enter the percentage value of the image adjustment below. The value must be between 1 and 100."
+    },
+    "popupModalInputLabel": {
+        "message": "Value in %"
+    },
+    "popupModalApplyButton": {
+        "message": "Apply"
+    },
+    "popupModalCancelButton": {
+        "message": "Cancel"
     }
 }
