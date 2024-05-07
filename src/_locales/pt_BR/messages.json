@@ -7,5 +7,8 @@
     },
     "fitmessage": {
         "message": "Ajuste completo"
-    }      
+    },
+    "popupModalTitle": {
+        "message": "Escolha a largura da imagem"
+    }
 }

@@ -19,31 +19,61 @@ function createPopupModal() {
     popupModal.tabIndex = 0;
     popupModal.role = 'dialog';
     popupModal.innerHTML = `
-        <h1 class="display-6">Escolha o ajuste</h1>
-        <p>Entre abaixo com o valor percentual do ajuste da imagem. O valor deve ser entre 1 e 100.</p>
-        <div class="mb-3">
-            <input type="number" max="100" min="1" id="txtPopupModal" class="aGm">
+        <div class="Kj-JD-K7">
+            <span class="Kj-JD-K7-K0" role="heading" id="popupModalTitle">
+                Escolha o ajuste da imagem
+            </span>
+            <span class="Kj-JD-K7-Jq" role="button" tabindex="0" id="closeButton" aria-label="Fechar"></span>
         </div>
-        <div class="mb-3">
-            <button class="btn btn-primary" id="adjustButton">Ajustar</button>
-            <button class="btn btn-danger" id="cancelButton">Cancelar</button>
+        <div class="Kj-JD-Jz">
+            <div>
+                <span>
+                Entre abaixo com o valor percentual do ajuste da imagem. O valor deve ser entre 1 e 100.
+                </span>
+                <div class="aHT">
+                    <label>
+                        Valor em %&nbsp;
+                    </label>
+                    <span class="aHV">
+                        <input class="aGm" id="txtPopupModal" type="number">
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="Kj-JD-Jl">
+            <button id="adjustButton" role="button" class="J-at1-auR" jslog="143045; u014N:xr6bB,Kr2w4b,cOuCgd">
+                Aplicar
+            </button>
+            <button id="cancelButton" role="button">
+                Cancelar
+            </button>
         </div>
     `;
     document.body.appendChild(popupModal);
 
     document.getElementById("adjustButton").addEventListener('click', function() {
-        startFn(document.getElementById('txtPopupModal').value);
+        var value = document.getElementById('txtPopupModal').value;
+        if (value <= 0 || value > 100) {
+            window.alert('O número informado deve ser maior do que 0 e menor ou igual a 100');
+            return;
+        }
+        ajustFn(value);
     });
 
-    document.getElementById("cancelButton").addEventListener('click', function() {
-        closeFn();
-    });
+    document.getElementById("cancelButton").addEventListener('click', closeFn);
+    document.getElementById("closeButton").addEventListener('click', closeFn);
 }
 
 function openFn() {
     overlay.style.display = "block";
     popupModal.style.display = "block";
-    document.getElementById("txtPopupModal").focus();
+    setTimeout(() => {
+        document.getElementById('txtPopupModal').focus();
+    }, 10);
+    var input = document.getElementById('txtPopupModal');
+    if (input.value == null || input.value == '') {
+        input.value = 100;
+    }
     document.addEventListener('keydown', escFn);
 }
 
@@ -57,6 +87,15 @@ function escFn(event) {
     if (event.keyCode === 27) {
         closeFn();
     }
+}
+
+function ajustFn(value) {
+    img = document.querySelector(`div img[src='${src}']`);
+    img.removeAttribute('height');
+    img.removeAttribute('width');
+    img.style.width = `${value}%`;
+    document.querySelector(".Lf.a5s").style.visibility = 'hidden'
+    closeFn();
 }
 
 function createElement(div) {
@@ -73,11 +112,6 @@ function createElement(div) {
     span.style = 'user-select: none;';
     span.innerText = chrome.i18n.getMessage('fitmessage');
     span.addEventListener('click', function() {
-        // img = document.querySelector(`div img[src='${src}']`);
-        // img.removeAttribute('height');
-        // img.removeAttribute('width');
-        // img.style.width = '100%';
-        // document.querySelector(".Lf.a5s").style.visibility = 'hidden'
         openFn();
     });
     
