@@ -1,18 +1,21 @@
 {
     "name": {
-        "message": "Ajuste de imagens para o Gmail"
+        "message": "Ajuste de imagem para o Gmail"
     },
     "description": {
-        "message": "Ajuste automático de imagens para largura total no Gmail com um clique para melhor layout"
+        "message": "Personalize facilmente o tamanho das imagens nos seus e-mails do Gmail"
     },
     "fitmessage": {
         "message": "Personalizar"
     },
+    "errorMessage": {
+        "message": "O número informado deve ser maior do que 0 e menor ou igual a 100"
+    },    
     "popupModalTitle": {
         "message": "Escolha a largura da imagem"
     },
     "popupModalDescription": {
-        "message": "Entre abaixo com o valor percentual do ajuste da imagem. O valor deve estar entre 1 e 100."
+        "message": "Insira abaixo o tamanho da imagem em percentual. O valor deve estar entre 1 e 100."
     },
     "popupModalInputLabel": {
         "message": "Valor em %"

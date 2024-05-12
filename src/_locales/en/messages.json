@@ -1,18 +1,21 @@
 {
     "name": {
-        "message": "Full Width Image for Gmail"
+        "message": "Gmail Image Resizer"
     },
     "description": {
-        "message": "Automatically stretch images in Gmail to full width with one click for a better layout"
+        "message": "Easily customize the size of images in your Gmail emails"
     },
-    "fitmessage": {
+    "fitMessage": {
         "message": "Customize"
     },
+    "errorMessage": {
+        "message": "The number entered must be greater than 0 and less than or equal to 100"
+    },    
     "popupModalTitle": {
         "message": "Choose image width"
     },
     "popupModalDescription": {
-        "message": "Enter the percentage value of the image adjustment below. The value must be between 1 and 100."
+        "message": "Enter the image size as a percentage below. The value must be between 1 and 100.."
     },
     "popupModalInputLabel": {
         "message": "Value in %"

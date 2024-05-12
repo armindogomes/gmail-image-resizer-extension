@@ -49,7 +49,7 @@ function createPopupModal() {
     document.getElementById("adjustButton").addEventListener('click', function() {
         var width = document.getElementById('txtPopupModal').value;
         if (width <= 0 || width > 100) {
-            window.alert('O número informado deve ser maior do que 0 e menor ou igual a 100');
+            window.alert(chrome.i18n.getMessage('errorMessage'));
             return;
         }
         applyWidthToImage(width);
@@ -105,7 +105,7 @@ function addOptionToImageMenu(div) {
     span.role = 'link';
     span.tabIndex = 0;
     span.style = 'user-select: none;';
-    span.innerText = chrome.i18n.getMessage('fitmessage');
+    span.innerText = chrome.i18n.getMessage('fitMessage');
     span.addEventListener('click', function() {
         openPopupModal();
     });
