@@ -68,30 +68,7 @@ function createPopupModal() {
     document.getElementById('popupModalInputLabel').innerHTML = chrome.i18n.getMessage('popupModalInputLabel');
     document.getElementById('adjustButton').innerHTML = chrome.i18n.getMessage('popupModalApplyButton');
     document.getElementById('cancelButton').innerHTML = chrome.i18n.getMessage('popupModalCancelButton');
-    document.getElementById("adjustButton").addEventListener('click', function() {
-        var width = document.getElementById('txtPopupModal').value;
-        var unit = document.querySelector('input[name="unit"]:checked').value;
-        switch(unit) {
-            case "percent":
-                if (width <= 0 || width > 100) {
-                    window.alert(chrome.i18n.getMessage('errorPercentMessage'));
-                    return;
-                }
-                break;
-            case "pixels":
-                if (width < 1 || width > 2000) {
-                    window.alert(chrome.i18n.getMessage('errorPixelsMessage'));
-                    return;
-                }
-                break;
-            default:
-                window.alert(chrome.i18n.getMessage('errorDefaultMessage'));
-                return;
-        }
-    
-        applyWidthToImage(width, unit);
-    });  
-
+    document.getElementById("adjustButton").addEventListener('click', getFormData);
     document.getElementById("cancelButton").addEventListener('click', closePopupModal);
     document.getElementById("closeButton").addEventListener('click', closePopupModal);
 }
@@ -106,19 +83,31 @@ function openPopupModal() {
     if (input.value == null || input.value == '') {
         input.value = 100;
     }
-    document.addEventListener('keydown', escFn);
+    document.addEventListener('keydown', escKeydown);
+    document.addEventListener('keydown', enterKeydown);
 }
 
-function closePopupModal() {
-    overlay.style.display = "none";
-    popupModal.style.display = "none";
-    document.removeEventListener('keydown', escFn);
-}
-
-function escFn(event) {
-    if (event.keyCode === 27) {
-        closePopupModal();
+function getFormData() {
+    var width = document.getElementById('txtPopupModal').value;
+    var unit = document.querySelector('input[name="unit"]:checked').value;
+    switch(unit) {
+        case "percent":
+            if (width <= 0 || width > 100) {
+                window.alert(chrome.i18n.getMessage('errorPercentMessage'));
+                return;
+            }
+            break;
+        case "pixels":
+            if (width < 1 || width > 2000) {
+                window.alert(chrome.i18n.getMessage('errorPixelsMessage'));
+                return;
+            }
+            break;
+        default:
+            window.alert(chrome.i18n.getMessage('errorDefaultMessage'));
+            return;
     }
+    applyWidthToImage(width, unit);    
 }
 
 function applyWidthToImage(width, unit) {
@@ -137,6 +126,25 @@ function applyWidthToImage(width, unit) {
     }
     document.querySelector(".Lf.a5s").style.visibility = 'hidden';
     closePopupModal();
+}
+
+function closePopupModal() {
+    overlay.style.display = "none";
+    popupModal.style.display = "none";
+    document.removeEventListener('keydown', escKeydown);
+    document.removeEventListener('keydown', enterKeydown);
+}
+
+function escKeydown(event) {
+    if (event.keyCode === 27) {
+        closePopupModal();
+    }
+}
+
+function enterKeydown(event) {
+    if (event.key === 'Enter') {
+        getFormData();
+    }
 }
 
 function addOptionToImageMenu(div) {
