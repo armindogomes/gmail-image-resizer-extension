@@ -24,7 +24,7 @@
         "message": "Escolha a largura da imagem"
     },
     "popupModalDescription": {
-        "message": "Insira abaixo o tamanho da imagem em percentual ou em pixels e faça a seleção correspondente nas opções ao lado."
+        "message": "Insira abaixo o tamanho da imagem, em percentual ou em pixels, e faça a seleção correspondente nas opções ao lado."
     },
     "popupModalInputLabel": {
         "message": "Valor"

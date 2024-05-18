@@ -24,7 +24,7 @@
         "message": "Choose image width"
     },
     "popupModalDescription": {
-        "message": "Enter the image size as a percentage below. The value must be between 1 and 100.."
+        "message": "Enter the size of the image below, in percentage or in pixels, and make the corresponding selection in the options next to it."
     },
     "popupModalInputLabel": {
         "message": "Value"
