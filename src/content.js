@@ -29,7 +29,25 @@ function createPopupModal() {
                 <div class="aHT">
                     <label id="popupModalInputLabel"></label>
                     <span class="aHV">
-                        <input class="aGm" id="txtPopupModal" type="number">
+                        <table cellspacing="0" cellpadding="0" class="cf bA1">
+                            <tbody>
+                                <tr class="C7">
+                                    <td class="C6">
+                                        <input class="aGm" id="txtPopupModal" type="number" style="width: 90px;">
+                                    </td>
+                                    <td class="C6" style="padding-left: 10px;">
+                                        <label>
+                                            <input type="radio" name="unit" value="percent">&nbsp;%&nbsp;
+                                        </label>
+                                    </td>
+                                    <td class="C6">
+                                        <label>
+                                            <input type="radio" name="unit" value="pixels">&nbsp;pixels&nbsp;
+                                        </label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </span>
                 </div>
             </div>
@@ -39,6 +57,7 @@ function createPopupModal() {
             <button id="cancelButton" role="button"></button>
         </div>
     `;
+
     document.body.appendChild(popupModal);
 
     document.getElementById('popupModalTitle').innerHTML = chrome.i18n.getMessage('popupModalTitle');
@@ -48,12 +67,27 @@ function createPopupModal() {
     document.getElementById('cancelButton').innerHTML = chrome.i18n.getMessage('popupModalCancelButton');
     document.getElementById("adjustButton").addEventListener('click', function() {
         var width = document.getElementById('txtPopupModal').value;
-        if (width <= 0 || width > 100) {
-            window.alert(chrome.i18n.getMessage('errorMessage'));
-            return;
+        var unit = document.querySelector('input[name="unit"]:checked').value;    
+        switch(unit) {
+            case "percent":
+                if (width <= 0 || width > 100) {
+                    window.alert(chrome.i18n.getMessage('errorMessage'));
+                    return;
+                }
+                break;
+            case "pixels":
+                if (width < 1 || width > 2000) {
+                    window.alert(chrome.i18n.getMessage('errorMessage'));
+                    return;
+                }
+                break;
+            default:
+                window.alert(chrome.i18n.getMessage('errorMessage'));
+                return;
         }
-        applyWidthToImage(width);
-    });
+    
+        applyWidthToImage(width, unit);
+    });  
 
     document.getElementById("cancelButton").addEventListener('click', closePopupModal);
     document.getElementById("closeButton").addEventListener('click', closePopupModal);
@@ -84,12 +118,21 @@ function escFn(event) {
     }
 }
 
-function applyWidthToImage(width) {
+function applyWidthToImage(width, unit) {
     img = document.querySelector(`div img[src='${src}']`);
     img.removeAttribute('height');
     img.removeAttribute('width');
-    img.style.width = `${width}%`;
-    document.querySelector(".Lf.a5s").style.visibility = 'hidden'
+    switch(unit) {
+        case "percent":
+            img.style.width = `${width}%`;
+            break;
+        case "pixels":
+            img.style.width = `${width}px`;
+            break;
+        default:
+            img.style.width = `100%`;
+    }
+    document.querySelector(".Lf.a5s").style.visibility = 'hidden';
     closePopupModal();
 }
 

@@ -18,7 +18,7 @@
         "message": "Enter the image size as a percentage below. The value must be between 1 and 100.."
     },
     "popupModalInputLabel": {
-        "message": "Value in %"
+        "message": "Value"
     },
     "popupModalApplyButton": {
         "message": "Apply"
