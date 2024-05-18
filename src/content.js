@@ -33,16 +33,18 @@ function createPopupModal() {
                             <tbody>
                                 <tr class="C7">
                                     <td class="C6">
-                                        <input class="aGm" id="txtPopupModal" type="number" style="width: 90px;">
+                                        <input class="aGm" id="txtPopupModal" type="number" style="width: 90px;" maxlength="4">
                                     </td>
                                     <td class="C6" style="padding-left: 10px;">
                                         <label>
-                                            <input type="radio" name="unit" value="percent">&nbsp;%&nbsp;
+                                            <input type="radio" name="unit" value="percent" checked>
+                                            <span id="percentRadioLabel"></span>
                                         </label>
                                     </td>
                                     <td class="C6">
                                         <label>
-                                            <input type="radio" name="unit" value="pixels">&nbsp;pixels&nbsp;
+                                            <input type="radio" name="unit" value="pixels">
+                                            <span id="pixelRadioLabel"></span>
                                         </label>
                                     </td>
                                 </tr>
@@ -59,7 +61,8 @@ function createPopupModal() {
     `;
 
     document.body.appendChild(popupModal);
-
+    document.getElementById('percentRadioLabel').innerHTML = chrome.i18n.getMessage('percentRadioLabel');
+    document.getElementById('pixelRadioLabel').innerHTML = chrome.i18n.getMessage('pixelRadioLabel');
     document.getElementById('popupModalTitle').innerHTML = chrome.i18n.getMessage('popupModalTitle');
     document.getElementById('popupModalDescription').innerHTML = chrome.i18n.getMessage('popupModalDescription');
     document.getElementById('popupModalInputLabel').innerHTML = chrome.i18n.getMessage('popupModalInputLabel');
@@ -67,22 +70,22 @@ function createPopupModal() {
     document.getElementById('cancelButton').innerHTML = chrome.i18n.getMessage('popupModalCancelButton');
     document.getElementById("adjustButton").addEventListener('click', function() {
         var width = document.getElementById('txtPopupModal').value;
-        var unit = document.querySelector('input[name="unit"]:checked').value;    
+        var unit = document.querySelector('input[name="unit"]:checked').value;
         switch(unit) {
             case "percent":
                 if (width <= 0 || width > 100) {
-                    window.alert(chrome.i18n.getMessage('errorMessage'));
+                    window.alert(chrome.i18n.getMessage('errorPercentMessage'));
                     return;
                 }
                 break;
             case "pixels":
                 if (width < 1 || width > 2000) {
-                    window.alert(chrome.i18n.getMessage('errorMessage'));
+                    window.alert(chrome.i18n.getMessage('errorPixelsMessage'));
                     return;
                 }
                 break;
             default:
-                window.alert(chrome.i18n.getMessage('errorMessage'));
+                window.alert(chrome.i18n.getMessage('errorDefaultMessage'));
                 return;
         }
     

@@ -8,8 +8,17 @@
     "fitMessage": {
         "message": "Customize"
     },
-    "errorMessage": {
+    "errorPercentMessage": {
         "message": "The number entered must be greater than 0 and less than or equal to 100"
+    },
+    "errorPixelsMessage": {
+        "message" : "The number entered must be greater than 0 and less than or equal to 2000"
+    },
+    "errorDefaultMessage": {
+        "message" : "Some unexpected error has occurred. Make sure you have chosen an option and entered a value for the numeric field"
+    },
+    "errorRadioIsNull" : {
+        "message" : "You must choose one of the options (percentage or pixels) before continuing"
     },    
     "popupModalTitle": {
         "message": "Choose image width"
@@ -25,5 +34,11 @@
     },
     "popupModalCancelButton": {
         "message": "Cancel"
+    },
+    "percentRadioLabel": {
+        "message": "percentage"
+    },
+    "pixelRadioLabel": {
+        "message": "pixels"
     }
 }
